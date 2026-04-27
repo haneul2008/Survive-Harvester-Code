@@ -26,10 +26,6 @@ namespace Code.HN.Weapons.Impl
 
         private Tween _recoilTween;
 
-        private void Awake()
-        {
-        }
-
         private void OnDestroy()
         {
             _recoilTween?.Kill();

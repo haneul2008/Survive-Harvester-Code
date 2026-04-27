@@ -124,6 +124,8 @@ namespace Code.HN.UI
         {
             if (_weaponHolder.CurrentWeapon == null) return;
 
+            ClearInfoUI();
+            
             weaponIcon.sprite = _weaponHolder.CurrentWeapon.WeaponData.icon;
             
             weaponNameText.SetText(_weaponHolder.CurrentWeapon.WeaponData.displayName);

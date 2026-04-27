@@ -10,7 +10,7 @@ namespace Code.HN.Weapons
         
         [field:SerializeField] public WeaponDataSO WeaponData { get; private set; }
 
-        public bool CanUseActiveSkill { get; private set; }
+        public bool CanUseActiveSkill { get; protected set; }
         
         public virtual void Select()
         {

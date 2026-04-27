@@ -59,7 +59,7 @@ namespace Code.HN.Weapons.Upgrades
                         }
                         foreach (NeedResource needResource in list.needResources)
                         {
-                            Bus<ResourceUpdatedEvent>.Raise(new ResourceUpdatedEvent(needResource.targetResource, needResource.amount * -1));
+                            Bus<ChangeResourceEvent>.Raise(new ChangeResourceEvent(needResource.targetResource, -needResource.amount));
                         }
                         _statLevelPairs[weapon.WeaponData]++;
                     }
@@ -75,6 +75,11 @@ namespace Code.HN.Weapons.Upgrades
                         foreach (UpgradeSO upgrade in list.upgrades)
                             upgrade.Apply(weapon);
                 
+                        foreach (NeedResource needResource in list.needResources)
+                        {
+                            Bus<ChangeResourceEvent>.Raise(new ChangeResourceEvent(needResource.targetResource, -needResource.amount));
+                        }
+                        
                         _specialLevelPairs[weapon.WeaponData]++;
                     }
 
